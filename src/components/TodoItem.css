@@ -1,0 +1,113 @@
+.todo-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: all var(--transition-normal);
+  animation: slideIn var(--transition-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.todo-item:hover {
+  transform: translateX(4px);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.checkbox-container {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+  margin-right: 1rem;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  width: 24px;
+  border: 2px solid var(--text-secondary);
+  border-radius: 6px;
+  transition: all var(--transition-fast);
+  background: transparent;
+}
+
+.checkbox-container input:checked ~ .custom-checkbox {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+.checkbox-container input:focus ~ .custom-checkbox {
+  box-shadow: var(--focus-ring);
+}
+
+.check-icon {
+  color: #fff;
+  opacity: 0;
+  transform: scale(0);
+  transition: all var(--transition-spring);
+}
+
+.checkbox-container input:checked ~ .custom-checkbox .check-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 1rem;
+  color: var(--text-primary);
+  transition: all var(--transition-normal);
+  word-break: break-word;
+}
+
+.todo-item.completed .todo-text {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all var(--transition-normal);
+}
+
+.todo-item:hover .delete-btn {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.delete-btn:hover {
+  color: var(--danger-color);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.delete-btn:focus {
+  opacity: 1;
+  transform: translateX(0);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.4);
+}

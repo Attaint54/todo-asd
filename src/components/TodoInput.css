@@ -1,0 +1,96 @@
+.todo-input-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  background: rgba(30, 41, 59, 0.5);
+  padding: 0.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  transition: all var(--transition-normal);
+}
+
+.todo-input-form:focus-within {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 0 2px var(--accent-light);
+  background: var(--bg-elevated);
+}
+
+.input-group {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+#todo-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  padding: 1rem 0.5rem;
+  font-family: inherit;
+  outline: none;
+}
+
+#todo-input::placeholder {
+  color: transparent; /* hidden to use label instead */
+}
+
+/* Floating label effect */
+.input-group label {
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: all var(--transition-fast);
+  font-size: 1rem;
+}
+
+#todo-input:focus ~ label,
+#todo-input:not(:placeholder-shown) ~ label {
+  top: 0;
+  font-size: 0.75rem;
+  color: var(--accent-color);
+  transform: translateY(-50%);
+  background: var(--bg-primary); /* mask over border if needed */
+  padding: 0 0.25rem;
+  border-radius: var(--radius-sm);
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  cursor: not-allowed;
+  transition: all var(--transition-spring);
+  outline: none;
+}
+
+.submit-btn.active {
+  background: var(--accent-color);
+  color: #fff;
+  border-color: transparent;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+}
+
+.submit-btn.active:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-glow);
+}
+
+.submit-btn.active:active {
+  transform: scale(0.95);
+}
